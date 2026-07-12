@@ -1,0 +1,204 @@
+basePath: /
+definitions:
+  github_com_marcio_todo-app_backend_internal_domain.CreateTodoInput:
+    properties:
+      description:
+        type: string
+      title:
+        type: string
+    type: object
+  github_com_marcio_todo-app_backend_internal_domain.ErrorResponse:
+    properties:
+      error:
+        type: string
+    type: object
+  github_com_marcio_todo-app_backend_internal_domain.Todo:
+    properties:
+      completed:
+        type: boolean
+      created_at:
+        type: string
+      description:
+        type: string
+      id:
+        type: string
+      title:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  github_com_marcio_todo-app_backend_internal_domain.UpdateTodoInput:
+    properties:
+      completed:
+        type: boolean
+      description:
+        type: string
+      title:
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact:
+    email: support@example.com
+    name: API Support
+  description: API REST para CRUD de Todo List com SQLite configurável
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+  termsOfService: http://swagger.io/terms/
+  title: Todo List API
+  version: "1.0"
+paths:
+  /health:
+    get:
+      description: Verifica se a API está operacional
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Health check
+      tags:
+      - health
+  /todos:
+    get:
+      description: Retorna todos os itens da lista de tarefas
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/github_com_marcio_todo-app_backend_internal_domain.Todo'
+            type: array
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/github_com_marcio_todo-app_backend_internal_domain.ErrorResponse'
+      summary: Listar todos
+      tags:
+      - todos
+    post:
+      consumes:
+      - application/json
+      description: Cria um novo item na lista de tarefas
+      parameters:
+      - description: Dados do todo
+        in: body
+        name: todo
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_marcio_todo-app_backend_internal_domain.CreateTodoInput'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/github_com_marcio_todo-app_backend_internal_domain.Todo'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_marcio_todo-app_backend_internal_domain.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/github_com_marcio_todo-app_backend_internal_domain.ErrorResponse'
+      summary: Criar todo
+      tags:
+      - todos
+  /todos/{id}:
+    delete:
+      description: Remove um item da lista
+      parameters:
+      - description: ID do todo
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "204":
+          description: No Content
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/github_com_marcio_todo-app_backend_internal_domain.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/github_com_marcio_todo-app_backend_internal_domain.ErrorResponse'
+      summary: Remover todo
+      tags:
+      - todos
+    get:
+      description: Retorna um item específico da lista
+      parameters:
+      - description: ID do todo
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_marcio_todo-app_backend_internal_domain.Todo'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/github_com_marcio_todo-app_backend_internal_domain.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/github_com_marcio_todo-app_backend_internal_domain.ErrorResponse'
+      summary: Buscar todo por ID
+      tags:
+      - todos
+    put:
+      consumes:
+      - application/json
+      description: Atualiza parcialmente um item da lista
+      parameters:
+      - description: ID do todo
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Campos a atualizar
+        in: body
+        name: todo
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_marcio_todo-app_backend_internal_domain.UpdateTodoInput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_marcio_todo-app_backend_internal_domain.Todo'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_marcio_todo-app_backend_internal_domain.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/github_com_marcio_todo-app_backend_internal_domain.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/github_com_marcio_todo-app_backend_internal_domain.ErrorResponse'
+      summary: Atualizar todo
+      tags:
+      - todos
+schemes:
+- http
+swagger: "2.0"

@@ -1,0 +1,14 @@
+# Raiz do monorepo
+.env
+*.db
+
+# Backend
+backend/bin/
+backend/data/
+
+# BFF
+bff/bin/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
